@@ -57,8 +57,7 @@ export default function TestimonialsSection() {
               <img
                 src={item.image}
                 alt={item.occasion}
-                className={`w-full h-full object-cover rounded-xl img-vibrant ${idx % 2 === 0 ? 'rotate-180-lr' : ''
-                  }`}
+                className="w-full h-full object-cover rounded-xl img-vibrant"
               />
             </button>
           ))}

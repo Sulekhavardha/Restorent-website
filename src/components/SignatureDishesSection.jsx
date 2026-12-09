@@ -181,8 +181,7 @@ export default function SignatureDishesSection() {
                         src={dish.image}
                         alt={dish.name}
                         loading="lazy"
-                        className={`w-full h-full object-cover object-center img-vibrant transition-transform duration-700 group-hover:scale-105 ${idx % 2 === 0 ? 'rotate-180-lr' : ''
-                          }`}
+                        className="w-full h-full object-cover object-center img-vibrant transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>
                   </div>
@@ -199,38 +198,16 @@ export default function SignatureDishesSection() {
                       {dish.description}
                     </p>
                     <div className="mt-4 pt-3 border-t border-[#F3E5CE] flex items-center justify-between">
-                      {cart[dish.id] ? (
-                        <div className="inline-flex items-center gap-2 bg-[#FFF1E6] border border-[#C95B2B]/30 rounded-full px-2 py-1">
-                          <button
-                            type="button"
-                            onClick={() => updateCart(dish, -1)}
-                            aria-label={`Remove one ${dish.name}`}
-                            className="w-6 h-6 rounded-full bg-white text-[#C95B2B] flex items-center justify-center shadow-xs hover:bg-[#C95B2B] hover:text-white transition-colors cursor-pointer"
-                          >
-                            <Minus className="w-3 h-3" />
-                          </button>
-                          <span className="text-xs font-bold text-[#231812] min-w-[16px] text-center">
-                            {cart[dish.id].qty}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => updateCart(dish, 1)}
-                            aria-label={`Add one ${dish.name}`}
-                            className="w-6 h-6 rounded-full bg-[#C95B2B] text-white flex items-center justify-center shadow-xs hover:bg-[#B0491E] transition-colors cursor-pointer"
-                          >
-                            <Plus className="w-3 h-3" />
-                          </button>
-                        </div>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => updateCart(dish, 1)}
-                          className="inline-flex items-center gap-1.5 bg-[#1F5F4A] hover:bg-[#174938] text-white px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.14em] font-bold transition-colors cursor-pointer"
-                        >
-                          <Plus className="w-3.5 h-3.5" />
-                          <span>Order</span>
-                        </button>
-                      )}
+                      <span className="text-[10px] uppercase tracking-[0.18em] text-[#7A6351] font-semibold">
+                        Dine-In &amp; Takeaway
+                      </span>
+                      <a
+                        href="/contact"
+                        className="inline-flex items-center gap-1 rounded-lg bg-[#FFF6EB] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#C95B2B] transition hover:bg-[#FFEAD2]"
+                      >
+                        <span>Reserve Table</span>
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </a>
 
                       {cartCount > 0 && (
                         <button

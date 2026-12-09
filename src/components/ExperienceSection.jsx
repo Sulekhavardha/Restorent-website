@@ -101,7 +101,7 @@ export default function ExperienceSection({ onOpenReservation }) {
                   transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                   className={`w-full h-full object-cover ${
                     current.image.includes('about-chef') ? 'object-top' : 'object-center'
-                  } img-vibrant rotate-180-lr`}
+                  } img-vibrant`}
                 />
               </AnimatePresence>
               <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#1E1510]/85 via-[#1E1510]/15 to-transparent pointer-events-none" />
