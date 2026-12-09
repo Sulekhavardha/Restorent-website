@@ -1,5 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDown, Calendar, MapPin, Phone, Sparkles } from 'lucide-react';
 import DiningPodsShowcase from '../components/DiningPodsShowcase';
@@ -7,6 +11,7 @@ import SignatureDishesSection from '../components/SignatureDishesSection';
 import ReservationSection from '../components/ReservationSection';
 import MagneticButton from '../components/motion/MagneticButton';
 import EditorialDepthBackdrop from '../components/motion/EditorialDepthBackdrop';
+import PodsWireframe3DStage from '../components/motion/PodsWireframe3DStage';
 import { BRAND_INFO } from '../data/restaurantData';
 
 const POD_HERO_FRAMES = [
@@ -44,7 +49,63 @@ const MARQUEE_TAGS = [
 
 export default function Rangrezza3Page() {
   const navigate = useNavigate();
+  const pageRef = useRef(null);
   const [activeFrameIdx, setActiveFrameIdx] = useState(0);
+
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root) return undefined;
+
+    const ctx = gsap.context(() => {
+      const grids = gsap.utils.toArray('section .grid', root);
+      const isMobile = window.innerWidth < 768;
+      const spread = isMobile ? 0.35 : 1;
+
+      grids.forEach((grid) => {
+        const items = Array.from(grid.children || []);
+        if (items.length < 2) return;
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: grid,
+            start: 'top 88%',
+            end: 'center 45%',
+            scrub: 1.05,
+          },
+        });
+
+        items.forEach((item, idx) => {
+          const mid = (items.length - 1) / 2;
+          const offset = idx - mid;
+          tl.fromTo(
+            item,
+            {
+              x: offset * -95 * spread,
+              y: (idx % 2 === 0 ? -45 : 45) * spread,
+              rotation: offset * -7,
+              rotationY: offset * 12,
+              scale: 0.9,
+              opacity: 0.72,
+              transformPerspective: 1000,
+            },
+            {
+              x: 0,
+              y: 0,
+              rotation: 0,
+              rotationY: 0,
+              scale: 1,
+              opacity: 1,
+              ease: 'power2.out',
+              duration: 1,
+            },
+            idx * 0.05
+          );
+        });
+      });
+    }, pageRef);
+
+    return () => ctx.revert();
+  }, []);
   const [isPaused, setIsPaused] = useState(false);
   const [selectedDiningSpace, setSelectedDiningSpace] = useState('');
 
@@ -66,7 +127,8 @@ export default function Rangrezza3Page() {
   };
 
   return (
-    <div className="relative bg-[#FFFDF9] text-[#1E1510] overflow-x-clip">
+    <div ref={pageRef} className="relative bg-[#FFFDF9] text-[#1E1510] overflow-x-clip">
+      <PodsWireframe3DStage />
       <EditorialDepthBackdrop />
       {/* 1. Full-Bleed Bright Widescreen HD Dining Pods Hero */}
       <section
