@@ -165,16 +165,69 @@ export default function RestaurantPage() {
             {visibleCats.map((cat) => (
               <div
                 key={cat.title}
-                className="group overflow-hidden rounded-2xl border border-[#EFE0C4] bg-white shadow-sm p-2 aspect-[4/3]"
+                className="group overflow-hidden rounded-2xl border border-[#EFE0C4] bg-white shadow-sm p-2"
               >
-                <img
-                  src={cat.image}
-                  alt={cat.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover rounded-xl transition-transform duration-500 group-hover:scale-[1.03]"
-                />
+                <div className="aspect-[4/3] overflow-hidden rounded-xl">
+                  <img
+                    src={cat.image}
+                    alt={cat.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <p className="pt-2.5 pb-1 px-2 text-center font-display text-base font-semibold text-[#1E1510]">
+                  {cat.title}
+                </p>
               </div>
             ))}
+          </div>
+
+          {/* Classic 2-Column Fine-Dining Menu Sheet */}
+          <div className="mt-12 rounded-3xl border border-[#E7D4B0] bg-[#FFFDF9] p-6 sm:p-10 shadow-sm">
+            <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#E7D4B0] pb-4">
+              <div>
+                <span className="text-[10px] uppercase tracking-[0.26em] text-[#C95B2B] font-semibold">
+                  Curated Selection
+                </span>
+                <h3 className="mt-1 font-display text-2xl sm:text-3xl font-semibold text-[#1E1510]">
+                  À La Carte Menu
+                </h3>
+              </div>
+              <span className="text-xs text-[#6B5B4E]">
+                All prices in INR · Taxes as applicable
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+              {visibleCats.map((cat) => (
+                <div key={`${cat.title}-sheet`}>
+                  <div className="flex items-baseline justify-between border-b-2 border-[#1F5F4A]/20 pb-2 mb-4">
+                    <h4 className="font-display text-xl font-semibold text-[#1E1510]">
+                      {cat.title}
+                    </h4>
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#C95B2B] font-semibold">
+                      {cat.group}
+                    </span>
+                  </div>
+                  <ul className="space-y-2.5">
+                    {(cat.items || []).map((item) => (
+                      <li
+                        key={item.name}
+                        className="flex items-baseline justify-between gap-3 text-sm text-[#231812]"
+                      >
+                        <span className="font-medium">{item.name}</span>
+                        <span className="flex-1 border-b border-dotted border-[#D8C5A8]" />
+                        {item.price && (
+                          <span className="shrink-0 font-semibold text-[#1F5F4A]">
+                            {item.price}
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
