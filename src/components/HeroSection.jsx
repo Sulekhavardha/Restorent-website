@@ -83,10 +83,10 @@ export default function HeroSection({ onOpenReservation }) {
           <p className="text-[11px] sm:text-xs uppercase tracking-[0.34em] text-[#E5A93B] mb-3">
             Awadhi Heritage &amp; Contemporary Craft
           </p>
-          <h1 className="font-serif text-5xl sm:text-7xl md:text-8xl font-semibold tracking-tight text-[#F6F1E7] leading-[0.95]">
+          <h1 className="font-serif text-5xl sm:text-7xl md:text-8xl font-semibold tracking-tight leading-[0.95] bg-gradient-to-r from-[#FFF3D6] via-[#F5C45E] to-[#E06D3B] bg-clip-text text-transparent drop-shadow-[0_6px_28px_rgba(229,169,59,0.28)]">
             {BRAND_INFO?.name || 'RANGREZZA'}
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-sm sm:text-base text-[#C8B9A2] leading-relaxed">
+          <p className="mx-auto mt-4 max-w-xl text-sm sm:text-base text-[#F5D799] leading-relaxed">
             {BRAND_INFO?.tagline ||
               'Slow-simmered royal recipes, warm copper-lit ambience, and timeless hospitality.'}
           </p>

@@ -20,6 +20,7 @@ export default function RestaurantPage() {
   usePageAnimations(pageRef);
   const [group, setGroup] = useState('All');
   const [query, setQuery] = useState('');
+  const [activeCatIdx, setActiveCatIdx] = useState(0);
 
   const visibleCats = FULL_MENU_CATEGORIES.filter((c) => {
     const matchesGroup = group === 'All' || c.group === group;
@@ -161,25 +162,72 @@ export default function RestaurantPage() {
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {visibleCats.map((cat) => (
-              <div
-                key={cat.title}
-                className="group overflow-hidden rounded-2xl border border-[#EFE0C4] bg-white shadow-sm p-2"
-              >
-                <div className="aspect-[4/3] overflow-hidden rounded-xl">
-                  <img
-                    src={cat.image}
-                    alt={cat.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Left: Interactive Category Selector List */}
+            <div className="lg:col-span-5 space-y-2.5 max-h-[440px] overflow-y-auto pr-1.5">
+              {visibleCats.map((cat, idx) => {
+                const isSelected = idx === (activeCatIdx % Math.max(visibleCats.length, 1));
+                return (
+                  <button
+                    key={cat.title}
+                    type="button"
+                    onClick={() => setActiveCatIdx(idx)}
+                    className={`w-full text-left rounded-2xl p-4 transition-all cursor-pointer border ${
+                      isSelected
+                        ? 'bg-[#FFFDF9] border-[#C95B2B] shadow-md'
+                        : 'bg-white/75 border-[#EFE0C4] hover:border-[#C95B2B]/40'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] uppercase tracking-[0.22em] text-[#C95B2B] font-bold">
+                        {String(idx + 1).padStart(2, '0')} · {cat.group}
+                      </span>
+                      <span className="text-[11px] font-medium text-[#6B5B4E]">
+                        {(cat.items || []).length} Dishes
+                      </span>
+                    </div>
+                    <h3 className="mt-1 font-display text-lg font-semibold text-[#1E1510]">
+                      {cat.title}
+                    </h3>
+                    <p className="mt-1 text-xs text-[#5C4636] line-clamp-1">
+                      {(cat.items || []).slice(0, 3).map((i) => i.name).join(' · ')}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right: Large Framed Showcase of Selected Category */}
+            {visibleCats.length > 0 && (() => {
+              const activeCat = visibleCats[activeCatIdx % visibleCats.length] || visibleCats[0];
+              return (
+                <div className="lg:col-span-7 sticky top-28 rounded-3xl border border-[#EFE0C4] bg-white p-2.5 shadow-lg">
+                  <div className="relative aspect-[16/10] max-h-[420px] w-full overflow-hidden rounded-2xl bg-[#1E1510]">
+                    <img
+                      src={activeCat.image}
+                      alt={activeCat.title}
+                      className="h-full w-full object-contain object-center"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1A100A]/85 via-[#1A100A]/20 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                      <p className="text-[11px] uppercase tracking-[0.24em] text-[#F5C45E] font-semibold">
+                        {activeCat.group} · {activeCat.title}
+                      </p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {(activeCat.items || []).slice(0, 4).map((item) => (
+                          <span
+                            key={item.name}
+                            className="rounded-full bg-white/15 px-3 py-1 text-[11px] text-white backdrop-blur-md border border-white/20"
+                          >
+                            {item.name}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <p className="pt-2.5 pb-1 px-2 text-center font-display text-base font-semibold text-[#1E1510]">
-                  {cat.title}
-                </p>
-              </div>
-            ))}
+              );
+            })()}
           </div>
 
           {/* Classic 2-Column Fine-Dining Menu Sheet */}
