@@ -18,6 +18,8 @@ const RuhaniRooftopPage = lazy(() => import('./pages/RuhaniRooftopPage'));
 const GalleryPage = lazy(() => import('./pages/GalleryPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const NbkPortfolioPage = lazy(() => import('./pages/NbkPortfolioPage'));
+const ShifatPortfolioPage = lazy(() => import('./pages/ShifatPortfolioPage'));
+const MaccadoPage = lazy(() => import('./pages/MaccadoPage'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -37,7 +39,10 @@ export default function App() {
 
 function AppShell() {
   const { pathname } = useLocation();
-  const isNbkRoute = pathname.startsWith('/nbk');
+  const isNbkRoute =
+    pathname.startsWith('/nbk') ||
+    pathname.startsWith('/shifat') ||
+    pathname.startsWith('/maccado');
 
   return (
     <>
@@ -64,6 +69,8 @@ function AppShell() {
               <Route path="/gallery" element={<GalleryPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/nbk" element={<NbkPortfolioPage />} />
+              <Route path="/shifat" element={<ShifatPortfolioPage />} />
+              <Route path="/maccado" element={<MaccadoPage />} />
               <Route path="*" element={<HomePage />} />
             </Routes>
           </Suspense>
